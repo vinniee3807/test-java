@@ -6,15 +6,20 @@
         *{
             font-family: arial;
         }
-        form{
+        body{
             background-color: rgb(255, 159, 255);
+        }
+        form{
+            background-color: rgb(255, 255, 255);
             margin: auto;
             width: 60%;
             padding: 10px;
             border-radius: 5px;
+            
         }
         h1{
             text-align: center;
+            margin: 5px;
         }
         input{
             background-color: white;
@@ -35,7 +40,7 @@
             border-radius: 3px;
         }
         button{
-            background-color: rgb(177, 67, 168);
+            background-color: #4CAF50;
             padding: 8px;
             width: 94%;
             margin-left: 10px;
@@ -43,6 +48,70 @@
             border: none;
             border-radius: 3px;
             color: white;
+        }
+        ul{
+            background-color: rgb(255, 255, 255);
+            margin: auto;
+            margin-top: 10px;
+            width: 60%;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        li{
+            background-color: white;
+            padding: 10px;
+            width: 90%;
+            margin-left: 10px;
+            margin-bottom: 10px;
+            margin-top: 13px;
+            border: 1px solid rgb(172, 172, 172);
+            border-radius: 5px;
+            list-style: none;
+        }
+        strong{
+            font-size: larger;
+            padding: 0;
+        }
+        p{
+            font-size: 15px;
+            margin: 0;
+            margin-left: 10px;
+        }
+        li button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            width: 50%;
+            margin: 0;
+        }
+        .btn-edit {
+            background-color: #6a5acd;
+            color: white;
+        }
+        .btn-delete {
+            background-color: #ff4d4d;
+            color: white;
+        }
+        .btn-save {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .btn-cancel {
+            background-color: #999;
+            color: white;
+        }
+        .btn-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+        .btn-wrapper button {
+            flex: 1;
+            margin-left: 0;
+            width: auto;
         }
     </style>
 </head>
@@ -113,6 +182,7 @@
                 const editBtn = document.createElement('button');
                 editBtn.type = 'button';
                 editBtn.textContent = 'Edit';
+                editBtn.classList.add('btn', 'btn-edit');
 
                 //edit mode
                 editBtn.addEventListener('click', function(){
@@ -129,11 +199,14 @@
                     const saveBtn = document.createElement('button');
                     saveBtn.type = 'button';
                     saveBtn.textContent = 'save';
+                    saveBtn.classList.add('btn', 'btn-save');
+
 
                     //cancel btn
                     const cancelBtn = document.createElement('button');
                     cancelBtn.type = 'button';
                     cancelBtn.textContent = 'cancel';
+                    cancelBtn.classList.add('btn', 'btn-cancel');
 
                     //klik manual
                     cancelBtn.addEventListener('click', function() {
@@ -192,6 +265,7 @@
                 const deleteBtn = document.createElement('button');
                 deleteBtn.textContent = 'Hapus';
                 deleteBtn.type = 'button';
+                deleteBtn.classList.add('btn', 'btn-delete');
                 deleteBtn.addEventListener('click', function(){
                     if (confirm ('Yakin ingin hapus?')){
                         alert('todo berhasil dihapus!')
@@ -201,10 +275,15 @@
                     }
                 });
 
+                const btnWrapper = document.createElement('div');
+                btnWrapper.classList.add('btn-wrapper');
+
+                btnWrapper.appendChild(editBtn);
+                btnWrapper.appendChild(deleteBtn);
+
                 li.appendChild(title);
                 li.appendChild(descP)
-                li.appendChild(editBtn);
-                li.appendChild(deleteBtn);
+                li.appendChild(btnWrapper);
                 todolist.appendChild(li);
             });
         };
