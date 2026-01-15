@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>To do list</title>
+    <style>
+        *{
+            font-family: arial;
+        }
+    </style>
+</head>
+<body>
+    <h1>To do list</h1>
+    <form action="to-do list" id="form-todo">
+        <input type="text" name="content" id="content" placeholder="Masukkan to do list..">
+        <button type="submit" id="todo-submit">Tambah</button>
+    </form>
+
+    <ul id="todo-list">
+
+    </ul>
+
+    <script>
+        const form = document.getElementById('form-todo');
+        const content = document.getElementById('content');
+        const todolist = document.getElementById('todo-list');
+
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+
+            // alert todolist jika blm diisi
+            const value = content.value;
+            if (!value) {
+                alert("todo list harus diisi!!");
+                return;
+            }
+
+            // simpan data kelocal storage
+            let todos = localStorage.getItem('todo');
+            todos = todos ? JSON.parse(todos) : [];
+
+            todos.push(value);
+
+            //simpan array yg baru ke local storage
+            localStorage.setItem('todo', JSON.stringify(todos));
+            console.log(todos);
+            renderTodos();
+            content.value = '';
+        })
+
+        // render semua todo yang tersimpan dilocal storage
+        function renderTodos(){
+            const stored = localStorage.getItem('todo');
+            const arr = stored ? JSON.parse(stored) : [];
+            todolist.innerHTML = '';
+            arr.forEach(function (t, idx) {
+                const li = document.createElement('li');
+
+                const span = document.createElement('span');
+                span.textContent = t;
+
+                //tombol edit
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.textContent = 'Edit';
+
+                //edit mode
+                editBtn.addEventListener('click', function(){
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.value = t;
+
+                    //save btn
+                    const saveBtn = document.createElement('button');
+                    saveBtn.type = 'button';
+                    saveBtn.textContent = 'save';
+
+                    //cancel btn
+                    const cancelBtn = document.createElement('button');
+                    cancelBtn.type = 'button';
+                    cancelBtn.textContent = 'cancel';
+
+                    //klik manual
+                    cancelBtn.addEventListener('click', function() {
+                        renderTodos();    
+                    });
+
+                    //klik esc untuk  cancel
+                    document.addEventListener('keydown', function(event){
+                        if (event.key === 'Escape') {
+                            event.preventDefault();
+                            cancelBtn.click();
+                        }
+                    });
+
+                    //save manual
+                    saveBtn.addEventListener('click', function() {
+                        const newVal = input.value;
+                        if (confirm ('yakin ingin diedit?')) {
+                            alert('to do berhasil diperbarui!');
+                            if (!newVal) return;
+                            const current = localStorage.getItem('todo');
+                            const listArr = current ? JSON.parse(current) : [];
+                            listArr[idx] = newVal;
+                            localStorage.setItem('todo', JSON.stringify(listArr));
+                            renderTodos();
+                        }
+                        
+                    });
+
+                    // klik enter untuk save
+                    input.addEventListener('keydown', function(event){
+                        if (event.key === 'Enter') {
+                            event.preventDefault();
+                            saveBtn.click();
+                        }
+                    });
+
+                    cancelBtn.addEventListener('click', function(){
+                        renderTodos();
+                    });
+
+                    //tambah input, tombol save, cancel ketika edit diklik
+                    li.innerHTML = '';
+                    li.appendChild(input);
+                    li.appendChild(saveBtn);
+                    li.appendChild(cancelBtn);
+                    input.focus();
+                });
+
+                //tombol delete
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Hapus';
+                deleteBtn.type = 'button';
+                deleteBtn.addEventListener('click', function(){
+                    if (confirm ('Yakin ingin hapus?')){
+                        alert('todo berhasil dihapus!')
+                        arr.splice(idx, 1);
+                        localStorage.setItem('todo', JSON.stringify(arr));
+                        renderTodos();
+                    }
+                });
+
+                li.appendChild(span);
+                li.appendChild(editBtn);
+                li.appendChild(deleteBtn);
+                todolist.appendChild(li);
+            });
+        };
+            renderTodos();
+    </script>
+</body>
+</html>
